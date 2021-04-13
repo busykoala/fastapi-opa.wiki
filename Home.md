@@ -2,7 +2,7 @@
 
 ## Table of Contents
 
-- [Setup FastAPI app with Authentication and Authorization](#dev-setup)
+- [Getting Started FastAPI app with Authentication and Authorization](#dev-setup)
   - [Setup the App](#dev-setup-app)
   - [Setup Keycloak & OPA](#dev-setup-docker)
   - [Configure Keycloak](#dev-setup-keycloak)
@@ -10,7 +10,7 @@
 
 <a name="dev-setup"/>
 
-## Setup FastAPI app with Authentication and Authorization
+## Getting Started with FastAPI app with Authentication and Authorization
 
 This setup includes a local setup incl. a minimal FastAPI app with
 Authentication using Keycloak and Authorization using Open Policy Agent.
