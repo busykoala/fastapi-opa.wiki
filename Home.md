@@ -9,12 +9,14 @@
   - [Test the Setup](#dev-setup-test)
 
 <a name="dev-setup"/>
+
 ## Setup FastAPI app with Authentication and Authorization
 
 This setup includes a local setup incl. a minimal FastAPI app with
 Authentication using Keycloak and Authorization using Open Policy Agent.
 
 <a name="dev-setup-app"/>
+
 ### Setup the App
 
 Create a new FastAPI app in `app.py`.
@@ -72,6 +74,7 @@ If you now visit [localhost:4000](http://localhost:4000/) you should be redirect
 the id-broker configured on port 8080 (which is not set up yet).
 
 <a name="dev-setup-docker"/>
+
 ### Setup Keycloak & OPA
 
 For this local setup, [docker-compose](https://docs.docker.com/compose/install/) is used.
@@ -158,6 +161,7 @@ You can now visit the admin panel from Keycloak ([http://localhost:8080/auth/](h
 and OPA provides you with a playground ([http://localhost:8181/](http://localhost:8181/)).
 
 <a name="dev-setup-keycloak"/>
+
 ### Configure Keycloak
 
 To get started Keycloak has to be configured and some users are needed for the test environment.
@@ -243,6 +247,7 @@ Add a mapper with the same names as the attribute key for each attribute to send
 In each users settings go to the `Credentials` tab and create a password for them (disable `Temporary`).
 
 <a name="dev-setup-test"/>
+
 ### Test the Setup
 
 If you now call [http://localhost:4000/finance/salary/alice](http://localhost:4000/finance/salary/alice) again
