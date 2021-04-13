@@ -6,6 +6,7 @@
   - [Setup the App](#dev-setup-app)
   - [Setup Keycloak & OPA](#dev-setup-docker)
   - [Configure Keycloak](#dev-setup-keycloak)
+  - [Test the Setup](#dev-setup-test)
 
 <a name="dev-setup"/>
 ## Setup FastAPI app with Authentication and Authorization
@@ -164,10 +165,98 @@ To get started Keycloak has to be configured and some users are needed for the t
 **Create new realm**
 
 On the top left (saying `master`) you can add a new realm. Let´s call it `example-realm`
-(must match the `realm` in the OIDC config of the app).
+(app configs `realm` in the OIDC config of the app).
 
 **Create new client**
 
-Let´s call the client `example-client` (also match with your app config) and select `openid-connect` as a Client Protocol.
+Let´s call the client `example-client` (app configs `client_id`) and select `openid-connect` as a Client Protocol.
 
-TODO
+Now change/add these fields:
+- Access Type: confidential
+- Root URL: http://localhost:4000
+- Valid Redirect URIs: http://localhost:4000/*
+- Admin URL: http://localhost:4000
+- Web Origins: http://localhost:4000/*
+
+And then save the changes.
+
+**Retrieve client id and secret**
+
+In the confidential tab of that client you can now choose Client Authenticator `Client Id and Secret`
+and generate a secret. Add the secret as your app's `client_secret`.
+
+By now you should be able successfully redirect your client to the login screen of Keycloak
+calling [http://localhost:4000/finance/salary/alice](http://localhost:4000/finance/salary/alice).
+
+**Create users**
+
+Create the users `alice`, `betty`, `bob`, `charlie` and `david` now and add attributes:
+
+For Alice:
+| Key          | Value      |
+| ------------ | ---------- |
+| azp          | alice      |
+| hr           | false      |
+| subordinates | []         |
+| user         | alice      |
+
+For Betty:
+
+| Key          | Value      |
+| ------------ | ---------- |
+| azp          | betty      |
+| hr           | false      |
+| subordinates | ["charlie"]|
+| user         | betty      |
+
+For Bob
+|Key          | Value      |
+| ----------- | ---------- |
+|azp          |	bob        |
+|hr           |	false      |
+|subordinates | ["alice"]  |
+|user         | bob        |
+
+For Charlie
+|Key          | Value      |
+| ----------- | ---------- |
+|azp          |	charlie    |
+|hr           |	false      |
+|subordinates |[]          |
+|user         |charlie     |
+
+For David
+|Key          | Value      |
+| ----------- | ---------- |
+|azp          |	David      |
+|hr           |	false      |
+|subordinates |[]          |
+|user         |david       |
+
+**Create mappings**
+
+The mappings for the attributes can be created in your client settings.
+Add a mapper with the same names as the attribute key for each attribute to send it with the token.
+
+**Create passwords for the users**
+
+In each users settings go to the `Credentials` tab and create a password for them (disable `Temporary`).
+
+<a name="dev-setup-test"/>
+### Test the Setup
+
+If you now call [http://localhost:4000/finance/salary/alice](http://localhost:4000/finance/salary/alice) again
+you are redirected to Keycloak. There you can login with your password set for Alice.
+
+If the login was successful you will be redirected back to the app where you should see a success message
+and your name (`alice`).
+
+Under the hood the client verified your JSON web token after the redirect to the app.
+The web tokens information then was sent to OPA to check if you are permitted to see the information.
+
+You can now play with this setup with e.g. these tests:
+
+- Call the same endpoint (`/finance/salary/alice`) but login as bob.
+  This will not be successful since bob is not allowed to see alices salary.
+- Call the same endpoint (`/finance/salary/alice`) but login as dave.
+  It should be successful since dave is from HR.
