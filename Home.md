@@ -40,8 +40,7 @@ from fastapi_opa.auth import OIDCConfig
 
 opa_host = "http://localhost:8181"
 oidc_config = OIDCConfig(
-    host="http://localhost:8080",
-    realm="example-realm",
+    well_known_endpoint="http://localhost:8080/auth/realms/example-realm/.well-known/openid-configuration",  # noqa
     app_uri="http://localhost:4000",
     client_id="example-client",
     client_secret="bbb4857c-21ba-44a3-8843-1364984a36906",
