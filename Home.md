@@ -1,5 +1,7 @@
 # Fastapi & Open Policy Agent
 
+:bulb: [OPA Token Enrichment](https://github.com/busykoala/fastapi-opa/wiki/OPA-Token-Enrichment)
+
 ## Table of Contents
 
 - [Getting Started FastAPI app with Authentication and Authorization](#dev-setup)
