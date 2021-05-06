@@ -1,6 +1,6 @@
 # Fastapi & Open Policy Agent
 
-:bulb: [OPA Token Enrichment](https://github.com/busykoala/fastapi-opa/wiki/OPA-Token-Enrichment)
+- :bulb: [OPA Token Enrichment](https://github.com/busykoala/fastapi-opa/wiki/OPA-Token-Enrichment)
 
 ## Table of Contents
 
