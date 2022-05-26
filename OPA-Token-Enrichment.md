@@ -25,6 +25,15 @@ opa_config = OPAConfig(
     authentication=auth, opa_host=opa_host, injectables=[custom_injectable])
 ```
 
+### Skip Endpoints
+
+With `skip_endpoints`, you can define some endpoints where the injectable will not be applied.
+The endpoints can be defined either directly or through some regex.
+
+```python
+custom_injectable = CustomInjectable("cust_inj_key", skip_endpoints=["/health", "/api/[^/]*/test])
+```
+
 ## GraphQL Enrichment
 
 There is a GraphQL injectable prepared for you already. If you like the implementation
